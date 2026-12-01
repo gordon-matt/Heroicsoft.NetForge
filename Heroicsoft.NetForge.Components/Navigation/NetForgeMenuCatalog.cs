@@ -1,43 +1,60 @@
+using System.Collections.Concurrent;
+using System.Globalization;
 using Heroicsoft.NetForge.Abstractions.Navigation;
 
 namespace Heroicsoft.NetForge.Components.Navigation;
 
-/// <summary>Builds every <see cref="NetForgeMenuModel"/> the first time something asks for one.</summary>
+/// <summary>
+/// Builds every <see cref="NetForgeMenuModel"/> the first time a UI culture asks for one.
+/// A later request in another culture builds again, so a title read from the current culture changes with the language.
+/// </summary>
 public sealed class NetForgeMenuCatalog : INetForgeMenuCatalog
 {
-    private readonly Dictionary<string, NetForgeMenuModel> menus;
+    private readonly IServiceProvider services;
+    private readonly IReadOnlyList<NetForgeMenuRegistration> registrations;
+    private readonly IReadOnlyList<INetForgeMenuContributor> contributors;
+    private readonly ConcurrentDictionary<string, Dictionary<string, NetForgeMenuModel>> byCulture = new(StringComparer.Ordinal);
 
-    private NetForgeMenuCatalog(Dictionary<string, NetForgeMenuModel> menus)
+    private NetForgeMenuCatalog(
+        IServiceProvider services,
+        IReadOnlyList<NetForgeMenuRegistration> registrations,
+        IReadOnlyList<INetForgeMenuContributor> contributors)
     {
-        this.menus = menus;
-        Names = menus.Keys.ToList();
+        this.services = services;
+        this.registrations = registrations;
+        this.contributors = contributors;
     }
 
     /// <inheritdoc/>
-    public IReadOnlyCollection<string> Names { get; }
+    public IReadOnlyCollection<string> Names => ForCurrentCulture().Keys;
 
     /// <inheritdoc/>
     public NetForgeMenuModel Get(string? name)
     {
         string key = string.IsNullOrWhiteSpace(name) ? NetForgeMenus.DefaultName : name.Trim();
 
-        return menus.TryGetValue(key, out var menu) ? menu : NetForgeMenuModel.Empty(key);
+        return ForCurrentCulture().TryGetValue(key, out var menu) ? menu : NetForgeMenuModel.Empty(key);
     }
 
     internal static NetForgeMenuCatalog Create(
         IServiceProvider services,
         IEnumerable<NetForgeMenuRegistration> registrations,
-        IEnumerable<INetForgeMenuContributor> contributors)
+        IEnumerable<INetForgeMenuContributor> contributors) =>
+        new(services, registrations.ToList(), contributors.ToList());
+
+    private Dictionary<string, NetForgeMenuModel> ForCurrentCulture() =>
+        byCulture.GetOrAdd(CultureInfo.CurrentUICulture.Name, static (_, catalog) => catalog.Build(), this);
+
+    private Dictionary<string, NetForgeMenuModel> Build()
     {
-        var state = new MenuBuildState(services, contributors.ToList());
+        var state = new MenuBuildState(services, contributors);
 
         foreach (var registration in registrations)
         {
-            var builder = new NetForgeMenuBuilder(state, registration.Name);
-            registration.Configure(builder);
+            registration.Configure(new NetForgeMenuBuilder(state, registration.Name));
         }
 
-        return new NetForgeMenuCatalog(state.ToMenus());
+        return state.ToMenus();
     }
 }
 

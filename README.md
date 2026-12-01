@@ -120,7 +120,7 @@ The nf set has a few pieces for list-and-edit screens that the Bootstrap set doe
 
 ## Shared menu
 
-A host owns the menu. Each Razor Class Library registers a contributor and, if it wants a fluent name, an extension method on `INetForgeMenuGroupBuilder`. The tree is built on first use and stored in DI, so a contributor can read its own `IOptions` (singletons only; a scoped service would be captured). Calling `BuildMenu` again for the same name appends sections. The same section title in that menu appends links.
+A host owns the menu. Each Razor Class Library registers a contributor and, if it wants a fluent name, an extension method on `INetForgeMenuGroupBuilder`. The tree is built the first time each UI culture asks for it and then stored, so a title read from the current language changes when the visitor switches language. A contributor can read its own `IOptions` (singletons only; a scoped service would be captured). Calling `BuildMenu` again for the same name appends sections. The same section title in that menu appends links.
 
 ```csharp
 builder.Services.AddNetForgeComponents()

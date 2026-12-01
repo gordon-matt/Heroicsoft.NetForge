@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Security.Claims;
 using System.Text.Encodings.Web;
 using Heroicsoft.NetForge.Abstractions.Navigation;
@@ -263,7 +264,7 @@ public class NetForgeMenuTests
     public void MissingContributor_FailsWhenTheMenuIsFirstBuilt()
     {
         var error = Assert.Throws<InvalidOperationException>(() =>
-            Catalog(services => services.BuildMenu(menu => menu.AddMenu("Site").AddContributor("Missing"))));
+            Catalog(services => services.BuildMenu(menu => menu.AddMenu("Site").AddContributor("Missing"))).Get(null));
 
         Assert.Contains("Missing", error.Message, StringComparison.Ordinal);
     }
@@ -276,14 +277,14 @@ public class NetForgeMenuTests
             services.AddNetForgeMenuContributor(new LogsContributor());
             services.AddNetForgeMenuContributor(new DuplicateLogsContributor());
             services.BuildMenu(menu => menu.IncludeRegistered());
-        }));
+        }).Get(null));
 
         Assert.Contains("LogVue", error.Message, StringComparison.Ordinal);
     }
 
     [Fact]
     public void ItemWithoutTitleOrDestination_FailsWhenTheMenuIsFirstBuilt() => Assert.Throws<InvalidOperationException>(() =>
-                                                                                             Catalog(services => services.BuildMenu(menu => menu.AddItems().AddCustom(item => item.Url = "/x"))));
+                                                                                             Catalog(services => services.BuildMenu(menu => menu.AddItems().AddCustom(item => item.Url = "/x"))).Get(null));
 
     [Fact]
     public void Filter_HidesRolesVisibilityAndEmptyGroups()
@@ -397,6 +398,29 @@ public class NetForgeMenuTests
         Assert.True(ForgeNavMatch.IsCurrent(parent.Children[0], "pages/drafts?x=1"));
     }
 
+    [Fact]
+    public void Build_ReadsTheTitleAgainWhenTheUiCultureChanges()
+    {
+        var catalog = Catalog(services =>
+        {
+            services.AddNetForgeMenuContributor(new CultureTitleContributor());
+            services.BuildMenu(menu => menu.AddItems().AddContributor("Culture"));
+        });
+        var previous = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en");
+            Assert.Equal("en", catalog.Get(null).Sections.Single().Items.Single().Title);
+
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("fr");
+            Assert.Equal("fr", catalog.Get(null).Sections.Single().Items.Single().Title);
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = previous;
+        }
+    }
+
     private static INetForgeMenuCatalog Catalog(Action<IServiceCollection> configure)
     {
         var services = new ServiceCollection();
@@ -449,6 +473,18 @@ public class NetForgeMenuTests
                                                                                                                             item.Url = "/people";
                                                                                                                             configure?.Invoke(item);
                                                                                                                         });
+    }
+
+    private sealed class CultureTitleContributor : INetForgeMenuContributor
+    {
+        public string Name => "Culture";
+
+        public void Contribute(INetForgeMenuGroupBuilder group, Action<NetForgeMenuItemOptions>? configure) => group.AddCustom(item =>
+        {
+            item.Title = CultureInfo.CurrentUICulture.Name;
+            item.Url = "/";
+            configure?.Invoke(item);
+        });
     }
 
     private sealed class DuplicateLogsContributor : INetForgeMenuContributor

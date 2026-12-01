@@ -30,7 +30,7 @@ public static class MenuServiceCollectionExtensions
 
     /// <summary>Builds the unnamed menu. A later call for the same name appends sections.</summary>
     /// <param name="services">The collection that receives the registration.</param>
-    /// <param name="configure">Adds groups and links. Runs on first use.</param>
+    /// <param name="configure">Adds groups and links. Runs the first time each UI culture asks for the menu.</param>
     /// <returns>The same collection, so calls can be chained.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="services"/> or <paramref name="configure"/> is <see langword="null"/>.</exception>
     public static IServiceCollection BuildMenu(
@@ -41,12 +41,13 @@ public static class MenuServiceCollectionExtensions
     /// <summary>
     /// Builds the menu addressed by <paramref name="name"/>, the same string as
     /// <c>ForgeShellOptions.SharedMenuName</c> and <c>NetForgeMenu.Name</c>. The value selects
-    /// the menu. It does not filter by URL. The callback runs on first use, so extensions can
-    /// read <c>IOptions</c> and other singletons. Do not resolve a scoped service from it.
+    /// the menu. It does not filter by URL. The callback runs the first time each UI culture asks
+    /// for the menu, so a title can follow the current language. Extensions can read <c>IOptions</c>
+    /// and other singletons. Do not resolve a scoped service from it.
     /// </summary>
     /// <param name="services">The collection that receives the registration.</param>
     /// <param name="name">Menu name. <see langword="null"/> or whitespace selects the unnamed menu.</param>
-    /// <param name="configure">Adds groups and links. Runs on first use.</param>
+    /// <param name="configure">Adds groups and links. Runs the first time each UI culture asks for the menu.</param>
     /// <returns>The same collection, so calls can be chained.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="services"/> or <paramref name="configure"/> is <see langword="null"/>.</exception>
     public static IServiceCollection BuildMenu(

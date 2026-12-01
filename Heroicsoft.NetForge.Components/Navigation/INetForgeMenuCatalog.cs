@@ -1,8 +1,9 @@
 namespace Heroicsoft.NetForge.Components.Navigation;
 
 /// <summary>
-/// The menus built for this app. Resolved from DI; the tree is created on first use so a
-/// library can read its own <c>IOptions</c> while it adds links.
+/// The menus built for this app. Resolved from DI. The tree is created the first time a UI culture
+/// asks for it, and again for the next culture, so a library can read its own <c>IOptions</c> and the
+/// current language while it adds links.
 /// </summary>
 public interface INetForgeMenuCatalog
 {

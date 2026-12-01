@@ -6,7 +6,7 @@ namespace Heroicsoft.NetForge.Components.Navigation;
 /// </summary>
 public interface INetForgeMenuBuilder
 {
-    /// <summary>The application services. Available because the menu is built on first use, not at registration.</summary>
+    /// <summary>The application services. Available because the menu is built when a culture first asks for it, not at registration.</summary>
     IServiceProvider Services { get; }
 
     /// <summary>
