@@ -124,7 +124,7 @@ public partial class AppShell : IDisposable
     public RenderFragment? TopbarCenter { get; set; }
 
     /// <summary>
-    /// Markup at the end of the top bar, before the user menu. <see langword="null"/> renders nothing.
+    /// Markup at the end of the top bar, after registered toolbar icons and before the user menu. <see langword="null"/> renders nothing.
     /// </summary>
     [Parameter]
     public RenderFragment? TopbarEnd { get; set; }

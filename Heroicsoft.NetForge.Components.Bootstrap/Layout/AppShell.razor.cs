@@ -128,7 +128,7 @@ public partial class AppShell
     public EventCallback<string> OnSearch { get; set; }
 
     /// <summary>
-    /// Markup in the header, after the theme button and before the user menu. <see langword="null"/> draws nothing.
+    /// Markup in the header, after the theme button and registered toolbar icons, and before the user menu. <see langword="null"/> draws nothing.
     /// </summary>
     [Parameter]
     public RenderFragment? TopbarEnd { get; set; }

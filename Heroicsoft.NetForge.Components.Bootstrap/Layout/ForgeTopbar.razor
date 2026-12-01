@@ -59,6 +59,11 @@
             <ThemePickerOpener />
         }
 
+        @foreach (var item in toolbarItems)
+        {
+            <DynamicComponent Type="item.ComponentType" />
+        }
+
         @ChildContent
 
         @if (ShowUserMenu)

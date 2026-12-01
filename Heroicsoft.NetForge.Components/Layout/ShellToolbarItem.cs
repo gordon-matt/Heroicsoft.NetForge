@@ -5,6 +5,7 @@ namespace Heroicsoft.NetForge.Components.Layout;
 /// <summary>
 /// One component drawn in the top bar, after the theme toggle and before the user menu.
 /// A library registers its own icon here so it does not have to replace <see cref="ForgeShellOptions.TopbarEndComponent"/>.
+/// Both top bars draw every registration, including a layout that uses <c>AppShell</c> directly.
 /// </summary>
 /// <param name="ComponentType">The component. It draws its own icon and any menu that icon opens.</param>
 /// <param name="Order">Lower values sit closer to the theme toggle. Equal orders keep registration order.</param>

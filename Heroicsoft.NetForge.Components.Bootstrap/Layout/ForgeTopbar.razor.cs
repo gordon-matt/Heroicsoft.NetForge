@@ -1,19 +1,26 @@
 using Heroicsoft.NetForge.Abstractions.Auth;
 using Heroicsoft.NetForge.Abstractions.Navigation;
+using Heroicsoft.NetForge.Components.Layout;
 using Heroicsoft.NetForge.Components.Navigation;
 using Microsoft.AspNetCore.Components;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Heroicsoft.NetForge.Components.Bootstrap.Layout;
 
 /// <summary>
 /// Renders the shell header: an optional sidebar toggle or brand, top navigation, an optional
-/// search box, the theme button, caller content, and the user menu.
+/// search box, the theme button, registered toolbar icons, caller content, and the user menu.
 /// </summary>
 public partial class ForgeTopbar : IDisposable
 {
     private readonly NetForgeMenuBar menuBar = new();
     [Inject]
     private IAuthProviderService Auth { get; set; } = default!;
+
+    [Inject]
+    private IServiceProvider Services { get; set; } = default!;
+
+    private IReadOnlyList<ShellToolbarItem> toolbarItems = [];
 
     /// <summary>
     /// Invoked when the sidebar toggle button is clicked. That button is shown when
@@ -141,7 +148,7 @@ public partial class ForgeTopbar : IDisposable
             .ToList();
 
     /// <summary>
-    /// Markup placed after the theme button and before the user menu. <see langword="null"/> draws nothing.
+    /// Markup placed after the theme button and registered toolbar icons, and before the user menu. <see langword="null"/> draws nothing.
     /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
@@ -190,6 +197,7 @@ public partial class ForgeTopbar : IDisposable
     /// </summary>
     protected override void OnInitialized()
     {
+        toolbarItems = ShellToolbarItems.InOrder(Services.GetServices<ShellToolbarItem>());
         menuBar.Changed += OnMenuBarChanged;
         base.OnInitialized();
     }

@@ -101,7 +101,7 @@ public sealed class ForgeShellOptions
 
     /// <summary>
     /// One component rendered at the end of the top bar, after any <see cref="ShellToolbarItem"/> and before the user menu.
-    /// A notification bell, for example. Prefer <c>AddNetForgeToolbarItem</c> when several icons should sit side by side.
+    /// Prefer <c>AddNetForgeToolbarItem</c> when several icons should sit side by side. A second registration of the same component is ignored.
     /// </summary>
     public Type? TopbarEndComponent { get; set; }
 

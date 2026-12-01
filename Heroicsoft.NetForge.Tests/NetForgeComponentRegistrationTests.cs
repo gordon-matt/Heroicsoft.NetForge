@@ -59,6 +59,21 @@ public class NetForgeComponentRegistrationTests
             ordered.Select(item => item.ComponentType).ToArray());
     }
 
+    [Fact]
+    public void AddNetForgeToolbarItem_IgnoresASecondRegistrationOfTheSameComponent()
+    {
+        var services = new ServiceCollection();
+        services.AddNetForgeToolbarItem<FirstTied>(10);
+        services.AddNetForgeToolbarItem<FirstTied>(0);
+        services.AddNetForgeToolbarItem<Later>();
+
+        using var provider = services.BuildServiceProvider();
+        IReadOnlyList<ShellToolbarItem> ordered = ShellToolbarItems.InOrder(provider.GetServices<ShellToolbarItem>());
+
+        Assert.Equal([typeof(Later), typeof(FirstTied)], ordered.Select(item => item.ComponentType).ToArray());
+        Assert.Equal(10, ordered.Single(item => item.ComponentType == typeof(FirstTied)).Order);
+    }
+
     private sealed class FirstTied : ComponentBase;
 
     private sealed class SecondTied : ComponentBase;

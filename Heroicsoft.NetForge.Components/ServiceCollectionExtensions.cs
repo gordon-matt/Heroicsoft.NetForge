@@ -52,16 +52,29 @@ public static class ServiceCollectionExtensions
     /// Draws <typeparamref name="TComponent"/> in the top bar, after the theme toggle and before the user menu.
     /// Each call adds another icon, so a library and the host can both contribute without replacing
     /// <see cref="ForgeShellOptions.TopbarEndComponent"/>. That component, when set, is drawn after these icons.
+    /// Both shells draw the list, including a layout that uses <c>AppShell</c> directly.
     /// </summary>
     /// <typeparam name="TComponent">The icon. It owns its button and anything the button opens.</typeparam>
     /// <param name="services">The collection that receives the registration.</param>
     /// <param name="order">Lower values sit closer to the theme toggle. Equal orders keep registration order. Defaults to 0.</param>
     /// <returns>The same collection, so calls can be chained.</returns>
+    /// <remarks>
+    /// A second call for the same component type is ignored, and the first order is kept.
+    /// The top bar does not know what the component does.
+    /// </remarks>
     public static IServiceCollection AddNetForgeToolbarItem<TComponent>(
         this IServiceCollection services,
         int order = 0)
         where TComponent : IComponent
     {
+        if (services.Any(descriptor =>
+                descriptor.ServiceType == typeof(ShellToolbarItem)
+                && descriptor.ImplementationInstance is ShellToolbarItem existing
+                && existing.ComponentType == typeof(TComponent)))
+        {
+            return services;
+        }
+
         services.AddSingleton(new ShellToolbarItem(typeof(TComponent), order));
         return services;
     }

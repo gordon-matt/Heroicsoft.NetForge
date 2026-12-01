@@ -3,17 +3,23 @@ using Heroicsoft.NetForge.Abstractions.Navigation;
 using Heroicsoft.NetForge.Components.Navigation;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Heroicsoft.NetForge.Components.Layout;
 
 /// <summary>
-/// Renders the sidebar toggle or the brand, the top navigation, search, the theme toggle, and the user menu.
+/// Renders the sidebar toggle or the brand, the top navigation, search, the theme toggle, registered toolbar icons, and the user menu.
 /// </summary>
 public partial class ForgeTopbar : IDisposable
 {
     private readonly NetForgeMenuBar menuBar = new();
     [Inject]
     private IAuthProviderService Auth { get; set; } = default!;
+
+    [Inject]
+    private IServiceProvider Services { get; set; } = default!;
+
+    private IReadOnlyList<ShellToolbarItem> toolbarItems = [];
 
     /// <summary>
     /// Raised with no argument when the sidebar button is clicked. The button is hidden when <see cref="ShowSidebarToggle"/> is <see langword="false"/>.
@@ -126,7 +132,7 @@ public partial class ForgeTopbar : IDisposable
             .ToList();
 
     /// <summary>
-    /// Markup in the top bar end, before the user menu. <see langword="null"/> renders nothing.
+    /// Markup in the top bar end, after registered toolbar icons and before the user menu. <see langword="null"/> renders nothing.
     /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
@@ -157,9 +163,10 @@ public partial class ForgeTopbar : IDisposable
         _ => "/",
     };
 
-    /// <summary>Subscribes to the menu bar so an open dropdown redraws this bar.</summary>
+    /// <summary>Subscribes to the menu bar so an open dropdown redraws this bar, and reads the registered toolbar icons.</summary>
     protected override void OnInitialized()
     {
+        toolbarItems = ShellToolbarItems.InOrder(Services.GetServices<ShellToolbarItem>());
         menuBar.Changed += OnMenuBarChanged;
         base.OnInitialized();
     }
