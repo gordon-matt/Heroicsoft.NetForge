@@ -501,6 +501,9 @@ kbd {
 
 .nf-menu { position: relative; }
 
+/* Bootstrap shells show the <i class="bi">. This shell uses the stroke icon. */
+.nf-menu .bi { display: none; }
+
 .nf-menu-toggle {
     display: inline-flex;
     align-items: center;
