@@ -1,4 +1,4 @@
-<div class="bf-shell @(sidebarCollapsed ? "bf-sidebar-collapsed" : null) @(NavigationPlacement == ForgeNavigationPlacement.Topbar ? "bf-shell-topnav" : null)">
+<div class="bf-shell @(sidebarCollapsed ? "bf-sidebar-collapsed" : null) @(sidebarOpen ? "bf-sidebar-open" : null) @(NavigationPlacement == ForgeNavigationPlacement.Topbar ? "bf-shell-topnav" : null)">
     @if (NavigationPlacement != ForgeNavigationPlacement.Topbar)
     {
         @if (Sidebar is not null)
@@ -13,6 +13,9 @@
                           BrandContent="BrandContent" SidebarFooter="SidebarFooter" />
         }
     }
+
+    @* Only visible while the off-canvas sidebar is open on a narrow screen. *@
+    <div class="bf-scrim" @onclick="CloseSidebar"></div>
 
     <div class="bf-main">
         <Heroicsoft.NetForge.Components.Bootstrap.Layout.ForgeTopbar ShowSearch="ShowSearch" SearchPlaceholder="@SearchPlaceholder"

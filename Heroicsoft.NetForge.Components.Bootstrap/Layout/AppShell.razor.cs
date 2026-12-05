@@ -1,17 +1,27 @@
 using Heroicsoft.NetForge.Abstractions.Navigation;
 using Heroicsoft.NetForge.Components.Layout;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Routing;
 
 namespace Heroicsoft.NetForge.Components.Bootstrap.Layout;
 
 /// <summary>
 /// Renders the Bootstrap application frame: a sidebar or top navigation, a header, the page body,
 /// an optional version footer, the theme modal, and the dialog host. Collapsing the sidebar adds
-/// <c>bf-sidebar-collapsed</c>.
+/// <c>bf-sidebar-collapsed</c>. On a narrow screen the same toggle adds <c>bf-sidebar-open</c>
+/// and the sidebar slides over the page.
 /// </summary>
-public partial class AppShell
+public partial class AppShell : IDisposable
 {
+    [Inject]
+    private NavigationManager Navigation { get; set; } = default!;
+
+    // Two flags because the toggle means different things by width: on a wide screen it
+    // collapses the sidebar to an icon rail, on a narrow one it slides the sidebar over the page.
+    // CSS applies whichever flag matches the breakpoint.
     private bool sidebarCollapsed;
+
+    private bool sidebarOpen;
 
     /// <summary>
     /// Brand text passed to the sidebar, and to the header when <see cref="NavigationPlacement"/> hides the sidebar.
@@ -172,5 +182,29 @@ public partial class AppShell
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
-    private void ToggleSidebar() => sidebarCollapsed = !sidebarCollapsed;
+    /// <summary>Starts closing the off-canvas sidebar when navigation changes the address.</summary>
+    protected override void OnInitialized() => Navigation.LocationChanged += OnLocationChanged;
+
+    private void ToggleSidebar()
+    {
+        sidebarCollapsed = !sidebarCollapsed;
+        sidebarOpen = !sidebarOpen;
+    }
+
+    private void CloseSidebar() => sidebarOpen = false;
+
+    // A link tapped in the off-canvas sidebar should reveal the page it opened.
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs args)
+    {
+        if (!sidebarOpen)
+        {
+            return;
+        }
+
+        sidebarOpen = false;
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    /// <summary>Stops closing the off-canvas sidebar on later navigations.</summary>
+    public void Dispose() => Navigation.LocationChanged -= OnLocationChanged;
 }
