@@ -24,22 +24,22 @@ public static class AppVersion
     {
         var assembly = Assembly.GetEntryAssembly() ?? typeof(AppVersion).Assembly;
         string version = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()
-                ?.InformationalVersion
-                ?.Split('+', 2)[0]
-            ?? assembly.GetName().Version?.ToString(3)
-            ?? "0.0.0";
+            ?.InformationalVersion
+            ?.Split('+', 2)[0]
+                ?? assembly.GetName().Version?.ToString(3)
+                ?? "0.0.0";
 
-        try
-        {
-            var built = File.GetLastWriteTimeUtc(assembly.Location);
-            if (built > DateTime.UnixEpoch)
-            {
-                return $"{version}+{built:yyyyMMdd.HHmm}";
-            }
-        }
-        catch (IOException)
-        {
-        }
+        //try
+        //{
+        //    var built = File.GetLastWriteTimeUtc(assembly.Location);
+        //    if (built > DateTime.UnixEpoch)
+        //    {
+        //        return $"{version}+{built:yyyyMMdd.HHmm}";
+        //    }
+        //}
+        //catch (IOException)
+        //{
+        //}
 
         return version;
     }

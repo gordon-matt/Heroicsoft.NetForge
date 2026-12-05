@@ -61,7 +61,7 @@ body:has(.bf-shell) {
     display: flex;
     flex-direction: column;
     background-color: var(--bs-tertiary-bg);
-    border-right: 1px solid var(--bs-border-color);
+    border-inline-end: 1px solid var(--bs-border-color);
     transition: width 0.15s ease, flex-basis 0.15s ease;
     overflow: hidden;
 }
@@ -116,6 +116,14 @@ body:has(.bf-shell) {
     padding-bottom: 1rem;
 }
 
+/* Bootstrap's .nav only clears padding-left. In a right-to-left document the list's
+   start padding is the right side, so the items sit indented until that is cleared too. */
+.bf-nav,
+.bf-topnav,
+.bf-shared-topnav {
+    padding-inline-start: 0;
+}
+
 .bf-tag-icon { font-size: 0.45rem; }
 
 .bf-sidebar-heading {
@@ -134,7 +142,7 @@ body:has(.bf-shell) {
     gap: 0.6rem;
     padding: 0.4rem 1rem;
     color: var(--bs-body-color);
-    border-left: 3px solid transparent;
+    border-inline-start: 3px solid transparent;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -146,7 +154,7 @@ body:has(.bf-shell) {
 
 .bf-nav .nav-link.active {
     background-color: var(--bs-secondary-bg);
-    border-left-color: var(--bs-primary);
+    border-inline-start-color: var(--bs-primary);
     font-weight: 500;
 }
 
@@ -193,7 +201,7 @@ body:has(.bf-shell) {
         position: fixed;
         top: 0;
         bottom: 0;
-        left: 0;
+        inset-inline-start: 0;
         z-index: 1040;
         box-shadow: var(--bs-box-shadow-lg);
     }
@@ -201,7 +209,7 @@ body:has(.bf-shell) {
     .bf-sidebar-collapsed .bf-sidebar {
         width: 0;
         flex-basis: 0;
-        border-right: none;
+        border-inline-end: none;
     }
 }
 
@@ -221,6 +229,10 @@ body:has(.bf-shell) {
     flex: 1 1 auto;
 }
 
+/* Join the icon to the field on the start side. The Bootstrap utilities for this are physical. */
+.bf-topbar .input-group > .input-group-text { border-inline-end-width: 0; }
+.bf-topbar .input-group > .form-control { border-inline-start-width: 0; }
+
 .bf-sidebar-toggle {
     color: var(--bs-body-color);
     text-decoration: none;
@@ -237,7 +249,7 @@ body:has(.bf-shell) {
 
 .bf-topbar-brand {
     flex: 0 0 auto;
-    margin-right: 0.25rem;
+    margin-inline-end: 0.25rem;
 }
 
 .bf-topbar-brand .bf-brand-logo,
@@ -363,21 +375,21 @@ body:has(.bf-shell) {
 .bf-drawer {
     position: fixed;
     top: 0;
-    right: 0;
     bottom: 0;
+    inset-inline-end: 0;
     z-index: 1045;
     display: flex;
     flex-direction: column;
     width: min(420px, 100vw);
     background: var(--bs-body-bg);
-    border-left: 1px solid var(--bs-border-color);
+    border-inline-start: 1px solid var(--bs-border-color);
     box-shadow: var(--bs-box-shadow);
 }
 .bf-drawer.is-start {
-    right: auto;
-    left: 0;
-    border-right: 1px solid var(--bs-border-color);
-    border-left: 0;
+    inset-inline-end: auto;
+    inset-inline-start: 0;
+    border-inline-end: 1px solid var(--bs-border-color);
+    border-inline-start: 0;
 }
 .bf-drawer.is-inline {
     position: absolute;
@@ -400,7 +412,7 @@ body:has(.bf-shell) {
     border-bottom: 1px solid var(--bs-border-color);
 }
 .bf-drawer-title { min-width: 0; font-weight: 650; }
-.bf-drawer-actions { display: flex; align-items: center; gap: 0.25rem; margin-left: auto; }
+.bf-drawer-actions { display: flex; align-items: center; gap: 0.25rem; margin-inline-start: auto; }
 .bf-drawer-body { flex: 1; overflow-y: auto; padding: 1rem; }
 .bf-tag { display: inline-flex; align-items: center; }
 .bf-tag-picker-menu { position: absolute; max-height: 220px; overflow-y: auto; }
@@ -420,10 +432,10 @@ body:has(.bf-shell) {
     background: transparent;
     color: inherit;
     font: inherit;
-    text-align: left;
+    text-align: start;
 }
 .bf-shared-section + .bf-shared-section { margin-top: 0.35rem; }
-.bf-nav-sub { margin-left: 0.75rem; }
+.bf-nav-sub { margin-inline-start: 0.75rem; }
 .bf-nav-group { position: relative; }
 .bf-nav-group > summary {
     display: flex;
@@ -433,7 +445,7 @@ body:has(.bf-shell) {
     cursor: pointer;
 }
 .bf-nav-group > summary::-webkit-details-marker { display: none; }
-.bf-nav-chevron { margin-left: auto; }
+.bf-nav-chevron { margin-inline-start: auto; }
 .bf-nav-group.is-open > .nav-link .bf-nav-chevron,
 .bf-nav-group.is-open > button .bf-nav-chevron,
 .bf-nav-group[open] > summary .bf-nav-chevron { transform: rotate(180deg); }
@@ -473,6 +485,7 @@ body:has(.bf-shell) {
    is as wide as its contents, so that margin collapses and the icon sits on the label. */
 .bf-shared-topnav > .nav-item > .nav-link .ms-auto {
     margin-left: 0 !important;
+    margin-inline-start: 0 !important;
 }
 .bf-shared-topnav > .nav-item > .bf-nav-group > .dropdown-menu { position: absolute; }
 .bf-menu-scrim { position: fixed; inset: 0; z-index: 1000; }
@@ -553,7 +566,7 @@ body:has(.bf-shell) {
 .bf-topbar .nf-menu-list {
     position: absolute;
     top: calc(100% + 0.25rem);
-    right: 0;
+    inset-inline-end: 0;
     z-index: 1001;
     display: flex;
     flex-direction: column;
@@ -580,7 +593,7 @@ body:has(.bf-shell) {
     background: transparent;
     color: inherit;
     font: inherit;
-    text-align: left;
+    text-align: start;
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
@@ -597,4 +610,95 @@ body:has(.bf-shell) {
     background: var(--bs-dropdown-link-active-bg, var(--bs-primary));
     color: var(--bs-dropdown-link-active-color, var(--bs-white));
     font-weight: 600;
+}
+
+/* This Bootswatch build implements start/end utilities with physical left and right.
+   A right-to-left document has to put start back on the right, or the bar, menus,
+   and icon gaps stay in the left-to-right arrangement. */
+[dir="rtl"] .nav { padding-inline-start: 0; }
+
+[dir="rtl"] .ms-0 { margin-right: 0 !important; margin-left: 0 !important; }
+[dir="rtl"] .ms-1 { margin-right: 0.25rem !important; margin-left: 0 !important; }
+[dir="rtl"] .ms-2 { margin-right: 0.5rem !important; margin-left: 0 !important; }
+[dir="rtl"] .ms-3 { margin-right: 1rem !important; margin-left: 0 !important; }
+[dir="rtl"] .ms-4 { margin-right: 1.5rem !important; margin-left: 0 !important; }
+[dir="rtl"] .ms-5 { margin-right: 3rem !important; margin-left: 0 !important; }
+[dir="rtl"] .ms-auto { margin-right: auto !important; margin-left: 0 !important; }
+[dir="rtl"] .me-0 { margin-left: 0 !important; margin-right: 0 !important; }
+[dir="rtl"] .me-1 { margin-left: 0.25rem !important; margin-right: 0 !important; }
+[dir="rtl"] .me-2 { margin-left: 0.5rem !important; margin-right: 0 !important; }
+[dir="rtl"] .me-3 { margin-left: 1rem !important; margin-right: 0 !important; }
+[dir="rtl"] .me-4 { margin-left: 1.5rem !important; margin-right: 0 !important; }
+[dir="rtl"] .me-5 { margin-left: 3rem !important; margin-right: 0 !important; }
+[dir="rtl"] .me-auto { margin-left: auto !important; margin-right: 0 !important; }
+[dir="rtl"] .ps-0 { padding-right: 0 !important; padding-left: 0 !important; }
+[dir="rtl"] .ps-1 { padding-right: 0.25rem !important; padding-left: 0 !important; }
+[dir="rtl"] .ps-2 { padding-right: 0.5rem !important; padding-left: 0 !important; }
+[dir="rtl"] .ps-3 { padding-right: 1rem !important; padding-left: 0 !important; }
+[dir="rtl"] .ps-4 { padding-right: 1.5rem !important; padding-left: 0 !important; }
+[dir="rtl"] .ps-5 { padding-right: 3rem !important; padding-left: 0 !important; }
+[dir="rtl"] .pe-0 { padding-left: 0 !important; padding-right: 0 !important; }
+[dir="rtl"] .pe-1 { padding-left: 0.25rem !important; padding-right: 0 !important; }
+[dir="rtl"] .pe-2 { padding-left: 0.5rem !important; padding-right: 0 !important; }
+[dir="rtl"] .pe-3 { padding-left: 1rem !important; padding-right: 0 !important; }
+[dir="rtl"] .pe-4 { padding-left: 1.5rem !important; padding-right: 0 !important; }
+[dir="rtl"] .pe-5 { padding-left: 3rem !important; padding-right: 0 !important; }
+
+[dir="rtl"] .text-start { text-align: right !important; }
+[dir="rtl"] .text-end { text-align: left !important; }
+[dir="rtl"] .float-start { float: right !important; }
+[dir="rtl"] .float-end { float: left !important; }
+[dir="rtl"] .start-0 { right: 0 !important; left: auto !important; }
+[dir="rtl"] .end-0 { left: 0 !important; right: auto !important; }
+[dir="rtl"] .border-start { border-right: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color) !important; border-left: 0 !important; }
+[dir="rtl"] .border-end { border-left: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color) !important; border-right: 0 !important; }
+[dir="rtl"] .border-start-0 { border-right: 0 !important; border-left: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color) !important; }
+[dir="rtl"] .border-end-0 { border-left: 0 !important; border-right: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color) !important; }
+[dir="rtl"] .rounded-start { border-top-left-radius: 0 !important; border-bottom-left-radius: 0 !important; border-top-right-radius: var(--bs-border-radius) !important; border-bottom-right-radius: var(--bs-border-radius) !important; }
+[dir="rtl"] .rounded-end { border-top-right-radius: 0 !important; border-bottom-right-radius: 0 !important; border-top-left-radius: var(--bs-border-radius) !important; border-bottom-left-radius: var(--bs-border-radius) !important; }
+
+[dir="rtl"] .dropdown-menu { text-align: start; }
+[dir="rtl"] .dropdown-menu-end[data-bs-popper] { right: auto; left: 0; }
+
+[dir="rtl"] .input-group > :not(:first-child):not(.dropdown-menu):not(.valid-tooltip):not(.valid-feedback):not(.invalid-tooltip):not(.invalid-feedback) {
+    margin-left: 0;
+    margin-right: calc(-1 * var(--bs-border-width));
+    border-top-left-radius: var(--bs-border-radius);
+    border-bottom-left-radius: var(--bs-border-radius);
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+[dir="rtl"] .input-group:not(.has-validation) > :not(:last-child):not(.dropdown-toggle):not(.dropdown-menu):not(.form-floating) {
+    border-top-right-radius: var(--bs-border-radius);
+    border-bottom-right-radius: var(--bs-border-radius);
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+[dir="rtl"] .alert-dismissible { padding-right: var(--bs-alert-padding-x, 1rem); padding-left: 3rem; }
+[dir="rtl"] .alert-dismissible .btn-close { right: auto; left: 0; }
+[dir="rtl"] .modal-header .btn-close {
+    margin-left: calc(-.5 * var(--bs-modal-header-padding-x));
+    margin-right: auto;
+}
+[dir="rtl"] .bf-drawer.is-closed { transform: translateX(-105%); }
+[dir="rtl"] .bf-drawer.is-start.is-closed { transform: translateX(105%); }
+
+[dir="rtl"] .form-check { padding-left: 0; padding-right: 1.5em; }
+[dir="rtl"] .form-check .form-check-input { float: right; margin-left: 0; margin-right: -1.5em; }
+[dir="rtl"] .form-switch { padding-left: 0; padding-right: 2.5em; }
+[dir="rtl"] .form-switch .form-check-input { margin-left: 0; margin-right: -2.5em; background-position: right center; }
+[dir="rtl"] .form-switch .form-check-input:checked { background-position: left center; }
+
+[dir="rtl"] .page-item:first-child .page-link {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: var(--bs-pagination-border-radius);
+    border-bottom-right-radius: var(--bs-pagination-border-radius);
+}
+[dir="rtl"] .page-item:last-child .page-link {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-top-left-radius: var(--bs-pagination-border-radius);
+    border-bottom-left-radius: var(--bs-pagination-border-radius);
 }

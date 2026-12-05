@@ -24,6 +24,20 @@ public partial class ForgeHostPage
     public string Title { get; set; } = string.Empty;
 
     /// <summary>
+    /// Value of the document <c>lang</c> attribute. The default is <c>en</c>.
+    /// The host sets this. This component does not read a culture or a localizer.
+    /// </summary>
+    [Parameter]
+    public string Language { get; set; } = "en";
+
+    /// <summary>
+    /// Value of the document <c>dir</c> attribute. <c>rtl</c> is right to left; anything else is <c>ltr</c>.
+    /// The default is left to right. The host decides. This component does not read a culture.
+    /// </summary>
+    [Parameter]
+    public string Dir { get; set; } = "ltr";
+
+    /// <summary>
     /// Address of the favicon. <see langword="null"/> or blank omits the icon link.
     /// </summary>
     [Parameter]
@@ -111,6 +125,11 @@ public partial class ForgeHostPage
             : BootswatchThemes.Default;
 
     private string InitialScheme => BootswatchThemes.IsDarkColorScheme(InitialTheme) ? "dark" : "light";
+
+    private string DocumentLanguage => string.IsNullOrWhiteSpace(Language) ? "en" : Language.Trim();
+
+    private string DocumentDirection =>
+        string.Equals(Dir, "rtl", StringComparison.OrdinalIgnoreCase) ? "rtl" : "ltr";
 
     private IComponentRenderMode RenderModeInUse =>
         PageRenderMode ?? Microsoft.AspNetCore.Components.Web.RenderMode.InteractiveServer;

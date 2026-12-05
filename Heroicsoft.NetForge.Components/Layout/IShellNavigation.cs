@@ -17,6 +17,18 @@ public interface IShellNavigation
     string? SearchUrlFormat => null;
 
     /// <summary>
+    /// Placeholder shown in the shell search box. Null or blank keeps <see cref="ForgeShellOptions.SearchPlaceholder"/>.
+    /// The shell displays this text as given. A host that localizes returns the phrase for the current language.
+    /// </summary>
+    string? SearchPlaceholder => null;
+
+    /// <summary>
+    /// Links at the top of the user menu. Null keeps <see cref="ForgeShellOptions.UserMenuItems"/>.
+    /// The shell displays each title as given. A host that localizes returns titles for the current language.
+    /// </summary>
+    IReadOnlyList<ForgeNavItem>? UserMenuItems => null;
+
+    /// <summary>
     /// Where a search goes. A null <paramref name="term"/> means the box was cleared.
     /// Return null to use <see cref="SearchUrlFormat"/> instead.
     /// </summary>

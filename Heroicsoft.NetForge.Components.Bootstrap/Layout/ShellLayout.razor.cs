@@ -45,6 +45,17 @@ public partial class ShellLayout : IDisposable
 
     private string? SearchFormat => navigation?.SearchUrlFormat ?? options.SearchUrlFormat;
 
+    private string SearchPlaceholder
+    {
+        get
+        {
+            string? fromNavigation = navigation?.SearchPlaceholder;
+            return string.IsNullOrWhiteSpace(fromNavigation) ? options.SearchPlaceholder : fromNavigation;
+        }
+    }
+
+    private IReadOnlyList<ForgeNavItem> UserMenuItems => navigation?.UserMenuItems ?? options.UserMenuItems;
+
     private ForgeNavigationPlacement Placement =>
         NetForgeMenuShell.Placement(sharedMenu, options.NavigationPlacement, activeSharedMenuPlacement);
 
