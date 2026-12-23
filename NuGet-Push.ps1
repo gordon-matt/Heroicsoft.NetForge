@@ -12,6 +12,7 @@ $Packages = @(
     "Heroicsoft.NetForge.WebAssets"
     "Heroicsoft.NetForge.Abstractions"
     "Heroicsoft.NetForge.Authentication"
+    "Heroicsoft.NetForge.Data.MySql"
     "Heroicsoft.NetForge.Components"
     "Heroicsoft.NetForge.Components.Bootstrap"
     "Heroicsoft.NetForge.Drawing"

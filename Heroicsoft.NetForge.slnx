@@ -6,6 +6,7 @@
     <Project Path="demos/Mvc/Heroicsoft.NetForge.Demo.Mvc.csproj" />
   </Folder>
   <Folder Name="/Tests/">
+    <Project Path="Heroicsoft.NetForge.Data.MySql.Tests/Heroicsoft.NetForge.Data.MySql.Tests.csproj" />
     <Project Path="Heroicsoft.NetForge.Drawing.Tests/Heroicsoft.NetForge.Drawing.Tests.csproj" />
     <Project Path="Heroicsoft.NetForge.Tests/Heroicsoft.NetForge.Tests.csproj" />
     <Project Path="Heroicsoft.NetForge.Video.Tests/Heroicsoft.NetForge.Video.Tests.csproj" />
@@ -22,6 +23,7 @@
   </Folder>
   <Project Path="Heroicsoft.NetForge.Abstractions/Heroicsoft.NetForge.Abstractions.csproj" />
   <Project Path="Heroicsoft.NetForge.Authentication/Heroicsoft.NetForge.Authentication.csproj" />
+  <Project Path="Heroicsoft.NetForge.Data.MySql/Heroicsoft.NetForge.Data.MySql.csproj" />
   <Project Path="Heroicsoft.NetForge.Components.Bootstrap/Heroicsoft.NetForge.Components.Bootstrap.csproj" />
   <Project Path="Heroicsoft.NetForge.Components/Heroicsoft.NetForge.Components.csproj" />
   <Project Path="Heroicsoft.NetForge.Drawing/Heroicsoft.NetForge.Drawing.csproj" />
